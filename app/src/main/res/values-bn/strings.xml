@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ChronoFlip</string>
+    <string name="clock">ঘড়ি</string>
+    <string name="alarm">অ্যালার্ম</string>
+    <string name="timer">টাইমার</string>
+    <string name="stopwatch">স্টপওয়াচ</string>
+    <string name="settings">সেটিংস</string>
+    <string name="notification_permission_title">নোটিফিকেশনের অনুমতি দিন</string>
+    <string name="notification_permission_rationale">অ্যালার্ম বা টাইমার শেষ হলে সতর্ক করতে ChronoFlip-এর নোটিফিকেশন প্রয়োজন।</string>
+</resources>

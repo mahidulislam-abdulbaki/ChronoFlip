@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:padding="12dp" android:background="#202633">
+    <TextView android:id="@+id/widget_time" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="12:34" android:textColor="#9EE7D8"
+        android:textSize="34sp" android:textStyle="bold" />
+    <TextView android:id="@+id/widget_date" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Mon, 5 Dec" android:textColor="#FFFFFF"
+        android:textSize="12sp" />
+</LinearLayout>
