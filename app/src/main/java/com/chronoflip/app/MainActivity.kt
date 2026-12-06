@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.WallpaperManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -303,11 +304,29 @@ private fun ChronoFlipApp() {
         "midnight" -> Triple(Color(0xFFB6A0FF), Color(0xFF090B16), Color(0xFF171A2B))
         else -> Triple(Accent, Ink, Panel)
     }
-    val appTypography = Typography(defaultFontFamily = when (fontId) {
+    val selectedFontFamily = when (fontId) {
         "serif" -> FontFamily.Serif
         "monospace" -> FontFamily.Monospace
         else -> FontFamily.Default
-    })
+    }
+    val baseTypography = Typography()
+    val appTypography = baseTypography.copy(
+        displayLarge = baseTypography.displayLarge.copy(fontFamily = selectedFontFamily),
+        displayMedium = baseTypography.displayMedium.copy(fontFamily = selectedFontFamily),
+        displaySmall = baseTypography.displaySmall.copy(fontFamily = selectedFontFamily),
+        headlineLarge = baseTypography.headlineLarge.copy(fontFamily = selectedFontFamily),
+        headlineMedium = baseTypography.headlineMedium.copy(fontFamily = selectedFontFamily),
+        headlineSmall = baseTypography.headlineSmall.copy(fontFamily = selectedFontFamily),
+        titleLarge = baseTypography.titleLarge.copy(fontFamily = selectedFontFamily),
+        titleMedium = baseTypography.titleMedium.copy(fontFamily = selectedFontFamily),
+        titleSmall = baseTypography.titleSmall.copy(fontFamily = selectedFontFamily),
+        bodyLarge = baseTypography.bodyLarge.copy(fontFamily = selectedFontFamily),
+        bodyMedium = baseTypography.bodyMedium.copy(fontFamily = selectedFontFamily),
+        bodySmall = baseTypography.bodySmall.copy(fontFamily = selectedFontFamily),
+        labelLarge = baseTypography.labelLarge.copy(fontFamily = selectedFontFamily),
+        labelMedium = baseTypography.labelMedium.copy(fontFamily = selectedFontFamily),
+        labelSmall = baseTypography.labelSmall.copy(fontFamily = selectedFontFamily)
+    )
     val bangla = storedSettings.banglaUi
     val hour24 = storedSettings.hour24
     val seconds = storedSettings.showSeconds
@@ -886,8 +905,8 @@ private fun SettingsScreen(context: Context, dark:Boolean,onDark:(Boolean)->Unit
         Divider()
         Text("Advanced display", fontWeight = FontWeight.Bold)
         OutlinedButton(onClick = {
-            val wallpaper = Intent(Settings.ACTION_CHANGE_LIVE_WALLPAPER).putExtra(
-                Settings.EXTRA_LIVE_WALLPAPER_COMPONENT,
+            val wallpaper = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).putExtra(
+                WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
                 android.content.ComponentName(context, com.chronoflip.app.phase3.ChronoFlipLiveWallpaper::class.java)
             )
             runCatching { context.startActivity(wallpaper) }.onFailure {
