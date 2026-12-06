@@ -41,6 +41,16 @@ jobs:
         run: gradle --no-daemon testDebugUnitTest
       - name: Verify lint
         run: gradle --no-daemon lintDebug
+      - name: Upload lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chronoflip-lint-report
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+          if-no-files-found: warn
+          retention-days: 7
       - name: Assemble debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload debug APK

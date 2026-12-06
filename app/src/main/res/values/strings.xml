@@ -1,1 +1,10 @@
-<resources><string name="app_name">ChronoFlip</string></resources>
+<resources>
+    <string name="app_name">ChronoFlip</string>
+    <string name="clock">Clock</string>
+    <string name="alarm">Alarm</string>
+    <string name="timer">Timer</string>
+    <string name="stopwatch">Stopwatch</string>
+    <string name="settings">Settings</string>
+    <string name="notification_permission_title">Allow notifications</string>
+    <string name="notification_permission_rationale">ChronoFlip needs notifications to alert you when an alarm or timer finishes.</string>
+</resources>
